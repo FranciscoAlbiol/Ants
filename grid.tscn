@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://create_map.gd" id="1_ebq2e"]
 [ext_resource type="Script" uid="uid://ktt7mbt5runx" path="res://move_camera.gd" id="2_65i6o"]
+[ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://ant_movement.gd" id="3_sle3t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
+
+[sub_resource type="Sky" id="Sky_ebq2e"]
+sky_material = SubResource("ProceduralSkyMaterial_65i6o")
+
+[sub_resource type="Environment" id="Environment_ebq2e"]
+background_mode = 2
+sky = SubResource("Sky_ebq2e")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bghhw"]
 albedo_color = Color(0, 0.77119356, 0.7724267, 1)
@@ -19,16 +29,16 @@ item/1/mesh = SubResource("BoxMesh_ebq2e")
 noise_type = 3
 frequency = 0.0404
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
+albedo_color = Color(0.40063882, 0.087333, 0.06220562, 1)
 
-[sub_resource type="Sky" id="Sky_ebq2e"]
-sky_material = SubResource("ProceduralSkyMaterial_65i6o")
-
-[sub_resource type="Environment" id="Environment_ebq2e"]
-background_mode = 2
-sky = SubResource("Sky_ebq2e")
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sle3t"]
+material = SubResource("StandardMaterial3D_fqc2p")
 
 [node name="Grid" type="Node3D" unique_id=2029329988]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1090409180]
+environment = SubResource("Environment_ebq2e")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=934562215]
 mesh_library = SubResource("MeshLibrary_2y4pi")
@@ -36,12 +46,16 @@ cell_size = Vector3(1, 1, 1)
 script = ExtResource("1_ebq2e")
 noise = SubResource("FastNoiseLite_65i6o")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1090409180]
-environment = SubResource("Environment_ebq2e")
-
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=954181482]
+[node name="CameraController" type="CharacterBody3D" parent="." unique_id=954181482]
 script = ExtResource("2_65i6o")
 speed = 100
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1650627002]
+[node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1650627002]
 transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.51412076, 0, 20.13184, 17.006577)
+
+[node name="Ant" type="CharacterBody3D" parent="." unique_id=2137557499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("3_sle3t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ant" unique_id=1619274161]
+mesh = SubResource("CapsuleMesh_sle3t")

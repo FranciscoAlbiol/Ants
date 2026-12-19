@@ -1,16 +1,19 @@
 extends Node
 
+var map : Dictionary[Vector2, int]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func Pathfinding(origen : Vector2, destination : Vector2, map : Dictionary[Vector2, int]) -> Array:
+func Pathfinding(origen : Vector2, destination : Vector2) -> Array:
 	var pending : Array[Vector2]
 	var visited : Array[Vector2]
 	var costs   : Dictionary[Vector2, int]
 	var parents : Dictionary[Vector2, Vector2]
+	
 	
 	costs[origen] = 0
 	pending.append(origen)
@@ -29,6 +32,7 @@ func Pathfinding(origen : Vector2, destination : Vector2, map : Dictionary[Vecto
 		visited.append(current) #y lo añade a visitados
 		
 		if current == destination:
+			print("Reached Destination")
 			return ReconstructPath(destination, origen, parents)
 		
 		#lista de vecinos
@@ -51,7 +55,7 @@ func Pathfinding(origen : Vector2, destination : Vector2, map : Dictionary[Vecto
 					parents[neighbour] = current
 					if neighbour not in pending:
 						pending.append(neighbour)
-						print("Added: ", neighbour)
+						#print("Added: ", neighbour)
 	
 	print("Couldn't reach the destination")
 	return []
