@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c11xt0svms3m2"]
+
+[ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://create_map.gd" id="1_ebq2e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bghhw"]
+albedo_color = Color(0, 0.77119356, 0.7724267, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65i6o"]
+material = SubResource("StandardMaterial3D_bghhw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebq2e"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_2y4pi"]
+item/0/mesh = SubResource("BoxMesh_65i6o")
+item/1/mesh = SubResource("BoxMesh_ebq2e")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_65i6o"]
+noise_type = 3
+frequency = 0.0404
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
+
+[sub_resource type="Sky" id="Sky_ebq2e"]
+sky_material = SubResource("ProceduralSkyMaterial_65i6o")
+
+[sub_resource type="Environment" id="Environment_ebq2e"]
+background_mode = 2
+sky = SubResource("Sky_ebq2e")
+
+[node name="Grid" type="Node3D" unique_id=2029329988]
+
+[node name="GridMap" type="GridMap" parent="." unique_id=934562215]
+mesh_library = SubResource("MeshLibrary_2y4pi")
+cell_size = Vector3(1, 1, 1)
+script = ExtResource("1_ebq2e")
+noise = SubResource("FastNoiseLite_65i6o")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1650627002]
+transform = Transform3D(1, 0, 0, 0, -0.023126729, 0.99973255, 0, -0.99973255, -0.023126729, 0, 44.279064, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1090409180]
+environment = SubResource("Environment_ebq2e")
