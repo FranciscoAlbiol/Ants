@@ -1,7 +1,6 @@
 extends CharacterBody3D
 class_name AntMovement
 
-@export var DEBUG_destination : Vector2
 var on_its_way = false
 
 func _ready() -> void:
