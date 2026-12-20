@@ -11,11 +11,3 @@ func _ready() -> void:
 			else:
 				set_cell_item(Vector3i(x, 0, z), 1, 0)
 				AStarPathfinding.map.get_or_add(Vector2(x, z), 1)
-	
-	$"../Ant".go_to_position(Vector2(18, 12))
-
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

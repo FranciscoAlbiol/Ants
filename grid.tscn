@@ -27,7 +27,7 @@ item/1/mesh = SubResource("BoxMesh_ebq2e")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_65i6o"]
 noise_type = 3
-frequency = 0.0404
+frequency = 0.02
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
 albedo_color = Color(0.40063882, 0.087333, 0.06220562, 1)
@@ -56,6 +56,15 @@ transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.5141
 [node name="Ant" type="CharacterBody3D" parent="." unique_id=2137557499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 script = ExtResource("3_sle3t")
+DEBUG_destination = Vector2(18, 12)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ant" unique_id=1619274161]
+mesh = SubResource("CapsuleMesh_sle3t")
+
+[node name="Ant2" type="CharacterBody3D" parent="." unique_id=578087120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 7)
+script = ExtResource("3_sle3t")
+DEBUG_destination = Vector2(18, 10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ant2" unique_id=102368040]
 mesh = SubResource("CapsuleMesh_sle3t")
