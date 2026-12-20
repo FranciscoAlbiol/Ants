@@ -3,48 +3,80 @@ extends Node
 const MOUSE_SPEED = 400
 
 @export var camera_3d : Camera3D
+@export var camera_controller: Node3D
 
 var following_ant = false
 var current_ant : AntMovement = null
+var ignore_next_mouse_motion = false
 
-func _process(delta: float) -> void:
-	if following_ant and current_ant != null:
-		camera_3d.reparent(current_ant)
-	
-	else:
-		camera_3d.reparent($"../CameraController")
-
-func _input(event):
-	if event is InputEventMouseMotion:
-		if following_ant:
-			following_ant = false
-			if current_ant != null:
-				current_ant.set_outline(0.0)
-				current_ant = null
-
-	
-	
-func _physics_process(delta: float) -> void:
-	var left_stick_vector = Input.get_vector("Mouse_Left", "Mouse_Right", "Mouse_Up", "Mouse_Down")
-	get_viewport().warp_mouse(round(get_viewport().get_mouse_position() + left_stick_vector * MOUSE_SPEED * delta))
-	
-	if left_stick_vector != Vector2(0,0):
-		following_ant = false
-		if current_ant != null:
-			current_ant.set_outline(0.0)
-			current_ant = null
+func _process(_delta: float) -> void:
+	if camera_3d == null:
 		return
-		
-	var raycast_result = $RayCast3D.shoot_ray()
-	#print(raycast_result)
-	if raycast_result != null and raycast_result.collider is AntMovement:
-		var camera := get_viewport().get_camera_3d()
-		if camera == null:
+
+	var desired_parent: Node = current_ant if (following_ant and is_instance_valid(current_ant)) else camera_controller
+	if desired_parent != null and camera_3d.get_parent() != desired_parent:
+		camera_3d.reparent(desired_parent)
+
+#ESTO SE QUITARÁ CUANDO AÑADA EL MANDO
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if ignore_next_mouse_motion:
+			ignore_next_mouse_motion = false
 			return
 
-		var screen_pos := camera.unproject_position(raycast_result.collider.global_position)
-		get_viewport().warp_mouse(screen_pos)
-		following_ant = true
-		current_ant = raycast_result.collider
-		current_ant.set_outline(0.1)
+		if following_ant:
+			clear_follow()
+
+func _physics_process(delta: float) -> void:
+	var viewport = get_viewport()
+	var left_stick_vector = Input.get_vector("Mouse_Left", "Mouse_Right", "Mouse_Up", "Mouse_Down")
+	var right_stick_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	if right_stick_vector != Vector2.ZERO:
+		clear_follow()
+		return
+	
+	if left_stick_vector != Vector2.ZERO:
+		clear_follow()
+		var next_pos = (viewport.get_mouse_position() + left_stick_vector * MOUSE_SPEED * delta).round()
+		warp_mouse(viewport, next_pos)
+		return
+
+	var raycast_result = $RayCast3D.shoot_ray()
+	if raycast_result != null and not raycast_result.is_empty():
+		var collider: Object = raycast_result.get("collider")
+		if collider is AntMovement:
+			var ant: AntMovement = collider
+			var active_cam = viewport.get_camera_3d()
+			if active_cam == null:
+				return
+
+			if current_ant != ant:
+				set_outlined_ant(ant)
+
+			following_ant = true
+			var screen_pos = active_cam.unproject_position(ant.global_position)
+			warp_mouse(viewport, screen_pos)
+			return
+
+	if not following_ant and current_ant != null:
+		set_outlined_ant(null)
+
+func warp_mouse(viewport: Viewport, pos: Vector2) -> void:
+	var current_pos = viewport.get_mouse_position()
+	if current_pos.distance_to(pos) < 1.5:
+		return
+	ignore_next_mouse_motion = true
+	viewport.warp_mouse(pos)
+
+func set_outlined_ant(ant: AntMovement) -> void:
+	if current_ant != null:
+		current_ant.set_outline(0.0)
 		
+	current_ant = ant
+	if current_ant != null:
+		current_ant.set_outline(0.1)
+
+func clear_follow() -> void:
+	following_ant = false
+	set_outlined_ant(null)
