@@ -10,15 +10,10 @@ func _ready() -> void:
 
 func ant_hovered() -> bool:
 	var ray_result = shoot_ray()
-	return ray_result.collider.is_class("GridMap")
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-func _input(event): 
-	if event.is_action_pressed("ui_accept"):
-		shoot_ray()
+	if ray_result != null:
+		return ray_result.collider.is_class("CharacterBody3D")
+	
+	return false
 
 func shoot_ray():
 # here we tell where to raycast is pointing adn from where
@@ -41,16 +36,16 @@ func shoot_ray():
 
 # here I try to see the result
 	if result == { }:
-		pass
+		return
 		
 	if result and result.collider and result.collider.is_class("GridMap"):
 		var inside_point: Vector3 = result.position - result.normal * 0.05
 		var cell: Vector3i = grid_map.local_to_map(grid_map.to_local(inside_point))
 		var item_id: int = grid_map.get_cell_item(cell) # -1 if empty
 		
-		print("Cell: ", cell, " Type: ", item_id)
+		#print("Cell: ", cell, " Type: ", item_id)
 	else: 
 		var ant: CharacterBody3D = result.collider
-		print("Selected: ", ant.name, " at ", ant.global_position)
+		#print("Selected: ", ant.name, " at ", ant.global_position)
 
 	return result
