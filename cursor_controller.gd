@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		
 	var raycast_result = $RayCast3D.shoot_ray()
 	#print(raycast_result)
-	if raycast_result != null and raycast_result.collider.is_class("CharacterBody3D"):
+	if raycast_result != null and raycast_result.collider is AntMovement:
 		var camera := get_viewport().get_camera_3d()
 		if camera == null:
 			return
