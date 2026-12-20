@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bcgqq6j67btkv"]
+
+[ext_resource type="Script" path="res://create_map.gd" id="1_ebq2e"]
+[ext_resource type="Script" path="res://move_camera.gd" id="2_65i6o"]
+[ext_resource type="PackedScene" uid="uid://cf46txawbvj4q" path="res://ant_prefab.tscn" id="3_fqc2p"]
+[ext_resource type="Script" uid="uid://bcggawxls2hhu" path="res://cursor_controller.gd" id="4_bghhw"]
+[ext_resource type="Script" path="res://cursor_ray_cast.gd" id="5_fqc2p"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
+
+[sub_resource type="Sky" id="Sky_ebq2e"]
+sky_material = SubResource("ProceduralSkyMaterial_65i6o")
+
+[sub_resource type="Environment" id="Environment_ebq2e"]
+background_mode = 2
+sky = SubResource("Sky_ebq2e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bghhw"]
+albedo_color = Color(0, 0.77119356, 0.7724267, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65i6o"]
+material = SubResource("StandardMaterial3D_bghhw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqc2p"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebq2e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2qvd"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_2y4pi"]
+item/0/mesh = SubResource("BoxMesh_65i6o")
+item/0/shapes = [SubResource("BoxShape3D_fqc2p"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/mesh = SubResource("BoxMesh_ebq2e")
+item/1/shapes = [SubResource("BoxShape3D_g2qvd"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_65i6o"]
+noise_type = 3
+frequency = 0.02
+
+[node name="Grid" type="Node3D" unique_id=2029329988]
+
+[node name="Ant3" parent="." unique_id=1992318812 instance=ExtResource("3_fqc2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 7)
+
+[node name="Ant2" parent="." unique_id=948247846 instance=ExtResource("3_fqc2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 8)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1090409180]
+environment = SubResource("Environment_ebq2e")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=934562215]
+mesh_library = SubResource("MeshLibrary_2y4pi")
+cell_size = Vector3(1, 1, 1)
+script = ExtResource("1_ebq2e")
+noise = SubResource("FastNoiseLite_65i6o")
+
+[node name="CameraController" type="CharacterBody3D" parent="." unique_id=954181482]
+script = ExtResource("2_65i6o")
+speed = 100
+
+[node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1650627002]
+transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.51412076, 0, 20.13184, 17.006577)
+
+[node name="Ant" parent="." unique_id=44886004 instance=ExtResource("3_fqc2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Cursor" type="Node" parent="." unique_id=1396270228 node_paths=PackedStringArray("camera_3d")]
+script = ExtResource("4_bghhw")
+camera_3d = NodePath("../CameraController/Camera3D")
+
+[node name="RayCast3D" type="RayCast3D" parent="Cursor" unique_id=983442013]
+script = ExtResource("5_fqc2p")

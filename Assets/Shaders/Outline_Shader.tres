@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bu6l41t08tkmw"]
+
+[ext_resource type="Shader" uid="uid://oe4340tyy7om" path="res://Assets/Shaders/Outline_Shader.gdshader" id="1_xen2i"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_xen2i")
+shader_parameter/width = 0.0
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color_normals = false

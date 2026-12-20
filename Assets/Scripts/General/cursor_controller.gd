@@ -5,7 +5,7 @@ const MOUSE_SPEED = 400
 @export var camera_3d : Camera3D
 
 var following_ant = false
-var current_ant : Node3D = null
+var current_ant : AntMovement = null
 
 func _process(delta: float) -> void:
 	if following_ant and current_ant != null:
@@ -18,7 +18,10 @@ func _input(event):
 	if event is InputEventMouseMotion:
 		if following_ant:
 			following_ant = false
-			current_ant = null
+			if current_ant != null:
+				current_ant.set_outline(0.0)
+				current_ant = null
+
 	
 	
 func _physics_process(delta: float) -> void:
@@ -27,7 +30,9 @@ func _physics_process(delta: float) -> void:
 	
 	if left_stick_vector != Vector2(0,0):
 		following_ant = false
-		current_ant = null
+		if current_ant != null:
+			current_ant.set_outline(0.0)
+			current_ant = null
 		return
 		
 	var raycast_result = $RayCast3D.shoot_ray()
@@ -41,4 +46,5 @@ func _physics_process(delta: float) -> void:
 		get_viewport().warp_mouse(screen_pos)
 		following_ant = true
 		current_ant = raycast_result.collider
+		current_ant.set_outline(0.1)
 		

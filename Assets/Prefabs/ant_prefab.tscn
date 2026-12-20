@@ -1,24 +1,26 @@
 [gd_scene format=3 uid="uid://6jl0ukgpwsx2"]
 
-[ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://ant_movement.gd" id="1_06836"]
+[ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://Assets/Scripts/Ants/ant_movement.gd" id="1_06836"]
+[ext_resource type="Material" uid="uid://bu6l41t08tkmw" path="res://Assets/Shaders/Outline_Shader.tres" id="2_eniwk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
+next_pass = ExtResource("2_eniwk")
 albedo_color = Color(0.40063882, 0.087333, 0.06220562, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sle3t"]
 material = SubResource("StandardMaterial3D_fqc2p")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2qvd"]
-radius = 0.6723633
+radius = 0.95410156
 height = 2.2333984
 
 [node name="Ant" type="CharacterBody3D" unique_id=1992318812]
 script = ExtResource("1_06836")
-DEBUG_destination = Vector2(18, 12)
+outline_shader = ExtResource("2_eniwk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1575284622]
 mesh = SubResource("CapsuleMesh_sle3t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1335179118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11669922, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33262193, 0)
 shape = SubResource("CapsuleShape3D_g2qvd")

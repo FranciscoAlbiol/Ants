@@ -2,10 +2,16 @@ extends CharacterBody3D
 class_name AntMovement
 
 var on_its_way = false
+@export var outline_shader : ShaderMaterial
+var outline_mat: ShaderMaterial
 
 func _ready() -> void:
-	#go_to_position(DEBUG_destination)
-	pass
+	var base_mat = $MeshInstance3D.get_active_material(0)
+	if base_mat and base_mat.next_pass is ShaderMaterial:
+		var mat_copy = base_mat.duplicate()
+		outline_mat = base_mat.next_pass.duplicate()
+		mat_copy.next_pass = outline_mat
+		$MeshInstance3D.material_override = mat_copy
 
 func _process(delta: float) -> void:
 	if not on_its_way:
@@ -22,3 +28,9 @@ func go_to_position(destination : Vector2) :
 		await tween.finished
 	
 	on_its_way = false
+
+func set_outline(width: float) -> void:
+	if outline_mat:
+		outline_mat.set_shader_parameter("width", width)
+		print("Shader set: ", width)
+	

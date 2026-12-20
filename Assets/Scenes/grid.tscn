@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c11xt0svms3m2"]
 
-[ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://create_map.gd" id="1_ebq2e"]
-[ext_resource type="Script" uid="uid://ktt7mbt5runx" path="res://move_camera.gd" id="2_65i6o"]
-[ext_resource type="PackedScene" uid="uid://6jl0ukgpwsx2" path="res://ant_prefab.tscn" id="3_fqc2p"]
-[ext_resource type="Script" uid="uid://de6wxi6x0sa0m" path="res://cursor_controller.gd" id="4_bghhw"]
-[ext_resource type="Script" uid="uid://bfhh21r88lp0h" path="res://cursor_ray_cast.gd" id="5_fqc2p"]
+[ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://Assets/Scripts/General/create_map.gd" id="1_ebq2e"]
+[ext_resource type="Script" uid="uid://ktt7mbt5runx" path="res://Assets/Scripts/General/move_camera.gd" id="2_65i6o"]
+[ext_resource type="PackedScene" uid="uid://6jl0ukgpwsx2" path="res://Assets/Prefabs/ant_prefab.tscn" id="3_fqc2p"]
+[ext_resource type="Script" uid="uid://de6wxi6x0sa0m" path="res://Assets/Scripts/General/cursor_controller.gd" id="4_bghhw"]
+[ext_resource type="Script" uid="uid://bfhh21r88lp0h" path="res://Assets/Scripts/General/cursor_ray_cast.gd" id="5_fqc2p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
 

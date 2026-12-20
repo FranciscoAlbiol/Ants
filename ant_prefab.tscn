@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cf46txawbvj4q"]
+
+[ext_resource type="Script" path="res://ant_movement.gd" id="1_06836"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
+albedo_color = Color(0.40063882, 0.087333, 0.06220562, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sle3t"]
+material = SubResource("StandardMaterial3D_fqc2p")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2qvd"]
+radius = 0.6723633
+height = 2.2333984
+
+[node name="Ant" type="CharacterBody3D" unique_id=1992318812]
+script = ExtResource("1_06836")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1575284622]
+mesh = SubResource("CapsuleMesh_sle3t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1335179118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11669922, 0)
+shape = SubResource("CapsuleShape3D_g2qvd")
