@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://create_map.gd" id="1_ebq2e"]
 [ext_resource type="Script" uid="uid://ktt7mbt5runx" path="res://move_camera.gd" id="2_65i6o"]
 [ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://ant_movement.gd" id="3_sle3t"]
+[ext_resource type="Script" uid="uid://de6wxi6x0sa0m" path="res://cursor_controller.gd" id="4_bghhw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
 
@@ -68,3 +69,6 @@ DEBUG_destination = Vector2(18, 10)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ant2" unique_id=102368040]
 mesh = SubResource("CapsuleMesh_sle3t")
+
+[node name="Node" type="Node" parent="." unique_id=1396270228]
+script = ExtResource("4_bghhw")
