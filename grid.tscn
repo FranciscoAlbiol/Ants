@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bfh5abv4d0cl" path="res://create_map.gd" id="1_ebq2e"]
 [ext_resource type="Script" uid="uid://ktt7mbt5runx" path="res://move_camera.gd" id="2_65i6o"]
-[ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://ant_movement.gd" id="3_sle3t"]
+[ext_resource type="PackedScene" uid="uid://6jl0ukgpwsx2" path="res://ant_prefab.tscn" id="3_fqc2p"]
 [ext_resource type="Script" uid="uid://de6wxi6x0sa0m" path="res://cursor_controller.gd" id="4_bghhw"]
+[ext_resource type="Script" uid="uid://bfhh21r88lp0h" path="res://cursor_ray_cast.gd" id="5_fqc2p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_65i6o"]
 
@@ -20,21 +21,21 @@ albedo_color = Color(0, 0.77119356, 0.7724267, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_65i6o"]
 material = SubResource("StandardMaterial3D_bghhw")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqc2p"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_ebq2e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2qvd"]
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_2y4pi"]
 item/0/mesh = SubResource("BoxMesh_65i6o")
+item/0/shapes = [SubResource("BoxShape3D_fqc2p"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/1/mesh = SubResource("BoxMesh_ebq2e")
+item/1/shapes = [SubResource("BoxShape3D_g2qvd"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_65i6o"]
 noise_type = 3
 frequency = 0.02
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
-albedo_color = Color(0.40063882, 0.087333, 0.06220562, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_sle3t"]
-material = SubResource("StandardMaterial3D_fqc2p")
 
 [node name="Grid" type="Node3D" unique_id=2029329988]
 
@@ -54,21 +55,11 @@ speed = 100
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1650627002]
 transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.51412076, 0, 20.13184, 17.006577)
 
-[node name="Ant" type="CharacterBody3D" parent="." unique_id=2137557499]
+[node name="Ant" parent="." unique_id=1992318812 instance=ExtResource("3_fqc2p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-script = ExtResource("3_sle3t")
-DEBUG_destination = Vector2(18, 12)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ant" unique_id=1619274161]
-mesh = SubResource("CapsuleMesh_sle3t")
-
-[node name="Ant2" type="CharacterBody3D" parent="." unique_id=578087120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 7)
-script = ExtResource("3_sle3t")
-DEBUG_destination = Vector2(18, 10)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ant2" unique_id=102368040]
-mesh = SubResource("CapsuleMesh_sle3t")
-
-[node name="Node" type="Node" parent="." unique_id=1396270228]
+[node name="Cursor" type="Node" parent="." unique_id=1396270228]
 script = ExtResource("4_bghhw")
+
+[node name="RayCast3D" type="RayCast3D" parent="Cursor" unique_id=983442013]
+script = ExtResource("5_fqc2p")
