@@ -56,7 +56,6 @@ noise = SubResource("FastNoiseLite_65i6o")
 
 [node name="CameraController" type="CharacterBody3D" parent="." unique_id=954181482]
 script = ExtResource("2_65i6o")
-speed = 100
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1650627002]
 transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.51412076, 0, 20.13184, 17.006577)

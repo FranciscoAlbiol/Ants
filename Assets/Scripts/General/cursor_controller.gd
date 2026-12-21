@@ -1,9 +1,9 @@
 extends Node
 
-const MOUSE_SPEED = 400
+const MOUSE_SPEED = 25
 
 @export var camera_3d : Camera3D
-@export var camera_controller: Node3D
+@export var camera_controller: CameraController
 
 var following_ant = false
 var current_ant : AntMovement = null
@@ -35,8 +35,9 @@ func _physics_process(delta: float) -> void:
 	if right_stick_vector != Vector2.ZERO:
 		clear_follow()
 		return
-	
+		
 	if left_stick_vector != Vector2.ZERO:
+		camera_controller.move_camera(left_stick_vector, delta)
 		clear_follow()
 		var next_pos = (viewport.get_mouse_position() + left_stick_vector * MOUSE_SPEED * delta).round()
 		warp_mouse(viewport, next_pos)
