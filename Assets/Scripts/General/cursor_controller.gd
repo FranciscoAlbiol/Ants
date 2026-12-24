@@ -9,13 +9,18 @@ var following_ant = false
 var current_ant : AntMovement = null
 var ignore_next_mouse_motion = false
 
+func _ready() -> void:
+	var viewport = get_viewport()
+	viewport.warp_mouse(viewport.get_visible_rect().size * 0.5)
+	print(viewport.get_mouse_position())
+
 func _process(_delta: float) -> void:
 	if camera_3d == null:
 		return
 
-	var desired_parent: Node = current_ant if (following_ant and is_instance_valid(current_ant)) else camera_controller
+	var desired_parent: Node = current_ant if (following_ant and is_instance_valid(current_ant)) else self
 	if desired_parent != null and camera_3d.get_parent() != desired_parent:
-		camera_3d.reparent(desired_parent)
+		camera_controller.reparent(desired_parent)
 
 #ESTO SE QUITARÁ CUANDO AÑADA EL MANDO
 func _input(event: InputEvent) -> void:
@@ -31,6 +36,11 @@ func _physics_process(delta: float) -> void:
 	var viewport = get_viewport()
 	var left_stick_vector = Input.get_vector("Mouse_Left", "Mouse_Right", "Mouse_Up", "Mouse_Down")
 	var right_stick_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	if Input.is_action_just_pressed("ui_up"):
+		camera_controller.camera_zoom(true)
+	elif Input.is_action_just_pressed("ui_down"):
+		camera_controller.camera_zoom(false)
 	
 	if right_stick_vector != Vector2.ZERO:
 		clear_follow()

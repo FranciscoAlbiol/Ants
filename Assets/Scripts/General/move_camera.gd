@@ -5,16 +5,17 @@ class_name CameraController
 
 var _velocity := Vector3.ZERO
 
-func _process(delta):
-	if Input.is_action_just_pressed("ui_up"):
+func camera_zoom(zoom_in : bool) :
+	if zoom_in:
 		self.position.z -= 10
 		self.position.y -= 10
 	
-	elif Input.is_action_just_pressed("ui_down"):
+	else:
 		self.position.z += 10
 		self.position.y += 10
-	
-	elif Input.is_action_pressed("ui_right"):
+
+func _process(delta):
+	if Input.is_action_pressed("ui_right"):
 		self.rotation.y += 0.07
 	
 	elif Input.is_action_pressed("ui_left"):
