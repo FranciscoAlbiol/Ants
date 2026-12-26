@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cr3frh7e15m7v"]
+
+[ext_resource type="Script" uid="uid://dicxafu8lmqyf" path="res://Assets/Scripts/UI/recipe_button.gd" id="1_xng7v"]
+[ext_resource type="Resource" uid="uid://chmao24xilta7" path="res://Assets/Data/Recipes/recipe_test.tres" id="2_7yfq0"]
+
+[node name="RecipeButton" type="Button" unique_id=804371022]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "TestTes"
+script = ExtResource("1_xng7v")
+recipe = ExtResource("2_7yfq0")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

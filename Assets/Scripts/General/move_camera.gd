@@ -20,6 +20,7 @@ func _process(delta):
 	
 	elif Input.is_action_pressed("ui_left"):
 		self.rotation.y -= 0.07
+	
 
 func move_camera(input_direction, delta):
 	var basis_ref = self

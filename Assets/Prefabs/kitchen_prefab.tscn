@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bets53wf7wtke"]
+
+[ext_resource type="Script" uid="uid://vjp5e0f1q2lc" path="res://Assets/Scripts/kitchen_prefab.gd" id="1_wxpu7"]
+[ext_resource type="Material" uid="uid://bu6l41t08tkmw" path="res://Assets/Shaders/Outline_Shader.tres" id="2_6se73"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efa6g"]
+next_pass = ExtResource("2_6se73")
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_efa6g"]
+material = SubResource("StandardMaterial3D_efa6g")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wxpu7"]
+size = Vector3(1.230957, 1, 1.232666)
+
+[node name="Kitchen" type="StaticBody3D" unique_id=1676396485 node_paths=PackedStringArray("kitchen_menu")]
+script = ExtResource("1_wxpu7")
+outline_shader = ExtResource("2_6se73")
+kitchen_menu = NodePath("KetchenMenu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1444380708]
+mesh = SubResource("BoxMesh_efa6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1507097371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008056641, 0, -0.00012207031)
+shape = SubResource("BoxShape3D_wxpu7")
+
+[node name="KetchenMenu" type="CanvasLayer" parent="." unique_id=857968608]
+visible = false
+
+[node name="Control" type="Control" parent="KetchenMenu" unique_id=64453996]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 23.0
+offset_top = 21.0
+offset_right = 407.0
+offset_bottom = 630.0
+
+[node name="GridContainer" type="GridContainer" parent="KetchenMenu/Control" unique_id=1708805583]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 3
+
+[node name="Button" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=2025436044]
+layout_mode = 2
+text = "RECETA 1"
+
+[node name="Button2" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=72556521]
+layout_mode = 2
+text = "RECETA 1"
+
+[node name="Button3" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=822678924]
+layout_mode = 2
+text = "RECETA 1"
+
+[node name="Button4" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=1796719116]
+layout_mode = 2
+text = "RECETA 1"
+
+[node name="Button5" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=657151949]
+layout_mode = 2
+text = "RECETA 1"
+
+[node name="Button6" type="Button" parent="KetchenMenu/Control/GridContainer" unique_id=443128265]
+layout_mode = 2
+text = "RECETA 1"

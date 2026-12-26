@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cyrku14so3wv5"]
+
+[ext_resource type="Script" uid="uid://b5gksrqkji01l" path="res://Assets/Scripts/General/inventory_manager.gd" id="1_67wbl"]
+[ext_resource type="Script" uid="uid://bbw4qbhls2wyr" path="res://Assets/Autoload/game_manager.gd" id="1_mjeqq"]
+
+[node name="GameManager" type="Node" unique_id=1497171719]
+script = ExtResource("1_mjeqq")
+
+[node name="Inventory" type="Node" parent="." unique_id=259863900]
+script = ExtResource("1_67wbl")

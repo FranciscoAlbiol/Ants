@@ -45,7 +45,7 @@ func shoot_ray():
 		
 		#print("Cell: ", cell, " Type: ", item_id)
 	else: 
-		var ant: CharacterBody3D = result.collider
+		var ant: Node3D = result.collider
 		#print("Selected: ", ant.name, " at ", ant.global_position)
 
 	return result

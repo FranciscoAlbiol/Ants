@@ -7,6 +7,7 @@ const MOUSE_SPEED = 25
 
 var following_ant = false
 var current_ant : AntMovement = null
+var current_interactable : Interactable = null
 var ignore_next_mouse_motion = false
 
 func _ready() -> void:
@@ -42,6 +43,9 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("ui_down"):
 		camera_controller.camera_zoom(false)
 	
+	if current_interactable != null and Input.is_action_just_pressed("ui_accept") :
+		current_interactable._interact()
+	
 	if right_stick_vector != Vector2.ZERO:
 		clear_follow()
 		return
@@ -69,6 +73,15 @@ func _physics_process(delta: float) -> void:
 			var screen_pos = active_cam.unproject_position(ant.global_position)
 			warp_mouse(viewport, screen_pos)
 			return
+		
+		elif collider is Interactable:
+			if current_interactable != collider:
+				set_outlined_object(collider)
+				var active_cam = viewport.get_camera_3d()
+				
+				var screen_pos = active_cam.unproject_position(collider.global_position)
+				warp_mouse(viewport, screen_pos)
+			
 
 	if not following_ant and current_ant != null:
 		set_outlined_ant(null)
@@ -88,6 +101,15 @@ func set_outlined_ant(ant: AntMovement) -> void:
 	if current_ant != null:
 		current_ant.set_outline(0.1)
 
+func set_outlined_object(obj: Interactable) -> void:
+	if current_interactable != null:
+		current_interactable._set_outline(0.0)
+	
+	current_interactable = obj
+	if current_interactable != null:
+		current_interactable._set_outline(0.1)
+
 func clear_follow() -> void:
 	following_ant = false
 	set_outlined_ant(null)
+	set_outlined_object(null)
