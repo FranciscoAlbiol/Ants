@@ -62,7 +62,6 @@ func _physics_process(delta: float) -> void:
 		var collider: Object = raycast_result.get("collider")
 		if collider is Interactable:
 			if current_interactable != collider:
-				print("Found a collider")
 				set_outlined_object(collider)
 				var active_cam = viewport.get_camera_3d()
 				
@@ -110,9 +109,9 @@ func set_outlined_ant(ant: AntMovement) -> void:
 func set_outlined_object(obj: Interactable) -> void:
 	if current_interactable != null:
 		current_interactable._set_outline(0.0)
+		current_interactable._stop_interacting()
 	
 	current_interactable = obj
-	print("interactable: ", current_interactable)
 	if current_interactable != null:
 		current_interactable._set_outline(0.1)
 

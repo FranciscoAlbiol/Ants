@@ -11,6 +11,7 @@ var speed = 400
 @export var ant_personality : PersonalityData.Personality
 
 var interactable : Interactable
+var currently_interacting = false
 
 func _ready() -> void:
 	var base_mat = $MeshInstance3D.get_active_material(0)
@@ -24,13 +25,16 @@ func _ready() -> void:
 		if child is Interactable:
 			interactable = child
 	
+	interactable.interacting.connect(ant_interacting)
+	interactable.stoped_interacting.connect(ant_stop_interacting)
+	
 	#SET PERSONALITY STATS
 	var data = GameManager.data_manager.personality_data[ant_personality]
 	if data:
 		speed = data.walk_speed
 
 func _process(delta: float) -> void:
-	if not on_its_way:
+	if not on_its_way and not currently_interacting:
 		var random_destination = Vector2(randi_range(1, 69), randi_range(1, 29))
 		await go_to_position(random_destination)
 
@@ -39,8 +43,11 @@ func go_to_position(destination : Vector2) :
 	on_its_way = true
 	for pos in path:
 		#print("Next pos: ", pos)
+		
 		var tween = get_tree().create_tween()
 		tween.tween_property(self, "position", Vector3(pos.x, 2, pos.y), speed)
+		if currently_interacting:
+			break
 		await tween.finished
 	
 	on_its_way = false
@@ -49,4 +56,10 @@ func set_outline(width: float) -> void:
 	if outline_mat:
 		outline_mat.set_shader_parameter("width", width)
 		print("Shader set: ", width)
+
+func ant_interacting() :
+	currently_interacting = true
+
+func ant_stop_interacting() :
+	currently_interacting = false
 	
