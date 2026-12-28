@@ -2,9 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b5gksrqkji01l" path="res://Assets/Scripts/General/inventory_manager.gd" id="1_67wbl"]
 [ext_resource type="Script" uid="uid://bbw4qbhls2wyr" path="res://Assets/Autoload/game_manager.gd" id="1_mjeqq"]
+[ext_resource type="Script" uid="uid://bqxjbww2nytt3" path="res://Assets/Autoload/data_manager.gd" id="3_w7nt2"]
+[ext_resource type="Script" uid="uid://bmblpe6ywlxes" path="res://Assets/Data/Personalities/personality_data.gd" id="4_6av0q"]
+[ext_resource type="Resource" uid="uid://ba1654qq7ef7d" path="res://Assets/Data/Personalities/personality_considerate.tres" id="5_f73w7"]
+[ext_resource type="Resource" uid="uid://dv6ir7hxegie5" path="res://Assets/Data/Personalities/personality_outgoing.tres" id="6_j8bfa"]
 
 [node name="GameManager" type="Node" unique_id=1497171719]
 script = ExtResource("1_mjeqq")
 
 [node name="Inventory" type="Node" parent="." unique_id=259863900]
 script = ExtResource("1_67wbl")
+
+[node name="DataManager" type="Node" parent="." unique_id=281766310]
+script = ExtResource("3_w7nt2")
+personality_data = Dictionary[int, ExtResource("4_6av0q")]({
+0: ExtResource("5_f73w7"),
+2: ExtResource("6_j8bfa")
+})

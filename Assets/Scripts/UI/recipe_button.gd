@@ -9,6 +9,7 @@ func _ready() -> void:
 func _on_pressed() -> void:
 	for ingredient in recipe.ingredients :
 		if not GameManager.inventory_manager.check_material(ingredient, recipe.ingredients[ingredient]) :
+			
 			return
 	
 	print("Se ha cocinado")

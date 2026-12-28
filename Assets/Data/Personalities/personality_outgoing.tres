@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PersonalityData" format=3 uid="uid://dv6ir7hxegie5"]
+
+[ext_resource type="Script" uid="uid://bmblpe6ywlxes" path="res://Assets/Data/Personalities/personality_data.gd" id="1_ce21p"]
+
+[resource]
+script = ExtResource("1_ce21p")
+personality_type = 2
+walk_speed = 0.4

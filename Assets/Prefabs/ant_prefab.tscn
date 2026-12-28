@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://Assets/Scripts/Ants/ant_movement.gd" id="1_06836"]
 [ext_resource type="Material" uid="uid://bu6l41t08tkmw" path="res://Assets/Shaders/Outline_Shader.tres" id="2_eniwk"]
+[ext_resource type="Script" uid="uid://cip5sohdosvp3" path="res://Assets/Prefabs/ant_interactable.gd" id="3_5jyso"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
 next_pass = ExtResource("2_eniwk")
@@ -17,6 +18,9 @@ height = 2.2333984
 [node name="Ant" type="CharacterBody3D" unique_id=1992318812]
 script = ExtResource("1_06836")
 outline_shader = ExtResource("2_eniwk")
+
+[node name="Interactable" type="Node" parent="." unique_id=1697538144]
+script = ExtResource("3_5jyso")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1575284622]
 mesh = SubResource("CapsuleMesh_sle3t")

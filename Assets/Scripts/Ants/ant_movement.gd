@@ -5,6 +5,13 @@ var on_its_way = false
 @export var outline_shader : ShaderMaterial
 var outline_mat: ShaderMaterial
 
+var speed = 400
+
+@export_category("Ant Data")
+@export var ant_personality : PersonalityData.Personality
+
+var interactable : Interactable
+
 func _ready() -> void:
 	var base_mat = $MeshInstance3D.get_active_material(0)
 	if base_mat and base_mat.next_pass is ShaderMaterial:
@@ -12,6 +19,15 @@ func _ready() -> void:
 		outline_mat = base_mat.next_pass.duplicate()
 		mat_copy.next_pass = outline_mat
 		$MeshInstance3D.material_override = mat_copy
+	
+	for child in get_children():
+		if child is Interactable:
+			interactable = child
+	
+	#SET PERSONALITY STATS
+	var data = GameManager.data_manager.personality_data[ant_personality]
+	if data:
+		speed = data.walk_speed
 
 func _process(delta: float) -> void:
 	if not on_its_way:
@@ -24,7 +40,7 @@ func go_to_position(destination : Vector2) :
 	for pos in path:
 		#print("Next pos: ", pos)
 		var tween = get_tree().create_tween()
-		tween.tween_property(self, "position", Vector3(pos.x, 2, pos.y), 0.5)
+		tween.tween_property(self, "position", Vector3(pos.x, 2, pos.y), speed)
 		await tween.finished
 	
 	on_its_way = false

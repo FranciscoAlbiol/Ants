@@ -60,7 +60,16 @@ func _physics_process(delta: float) -> void:
 	var raycast_result = $RayCast3D.shoot_ray()
 	if raycast_result != null and not raycast_result.is_empty():
 		var collider: Object = raycast_result.get("collider")
-		if collider is AntMovement:
+		if collider is Interactable:
+			if current_interactable != collider:
+				print("Found a collider")
+				set_outlined_object(collider)
+				var active_cam = viewport.get_camera_3d()
+				
+				var screen_pos = active_cam.unproject_position(collider.global_position)
+				warp_mouse(viewport, screen_pos)
+				
+		elif collider is AntMovement:
 			var ant: AntMovement = collider
 			var active_cam = viewport.get_camera_3d()
 			if active_cam == null:
@@ -72,15 +81,9 @@ func _physics_process(delta: float) -> void:
 			following_ant = true
 			var screen_pos = active_cam.unproject_position(ant.global_position)
 			warp_mouse(viewport, screen_pos)
-			return
+			#return
 		
-		elif collider is Interactable:
-			if current_interactable != collider:
-				set_outlined_object(collider)
-				var active_cam = viewport.get_camera_3d()
-				
-				var screen_pos = active_cam.unproject_position(collider.global_position)
-				warp_mouse(viewport, screen_pos)
+		
 			
 
 	if not following_ant and current_ant != null:
@@ -100,12 +103,16 @@ func set_outlined_ant(ant: AntMovement) -> void:
 	current_ant = ant
 	if current_ant != null:
 		current_ant.set_outline(0.1)
+		current_interactable = current_ant.interactable
+	
+	
 
 func set_outlined_object(obj: Interactable) -> void:
 	if current_interactable != null:
 		current_interactable._set_outline(0.0)
 	
 	current_interactable = obj
+	print("interactable: ", current_interactable)
 	if current_interactable != null:
 		current_interactable._set_outline(0.1)
 
