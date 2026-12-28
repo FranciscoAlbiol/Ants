@@ -77,6 +77,7 @@ script = ExtResource("2_65i6o")
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1650627002]
 transform = Transform3D(1, 0, 0, 0, 0.51412076, 0.8577179, 0, -0.8577179, 0.51412076, 0, 20.13184, 17.006577)
+current = true
 
 [node name="Ant" parent="." unique_id=44886004 instance=ExtResource("3_fqc2p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

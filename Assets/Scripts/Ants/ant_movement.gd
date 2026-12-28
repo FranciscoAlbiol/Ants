@@ -13,6 +13,8 @@ var speed = 400
 var interactable : Interactable
 var currently_interacting = false
 
+var current_tween = null
+
 func _ready() -> void:
 	var base_mat = $MeshInstance3D.get_active_material(0)
 	if base_mat and base_mat.next_pass is ShaderMaterial:
@@ -43,14 +45,17 @@ func go_to_position(destination : Vector2) :
 	on_its_way = true
 	for pos in path:
 		#print("Next pos: ", pos)
-		
 		var tween = get_tree().create_tween()
+		if current_tween == null:
+			current_tween = tween
+			
 		tween.tween_property(self, "position", Vector3(pos.x, 2, pos.y), speed)
 		if currently_interacting:
 			break
 		await tween.finished
 	
 	on_its_way = false
+	current_tween = null
 
 func set_outline(width: float) -> void:
 	if outline_mat:
@@ -59,6 +64,8 @@ func set_outline(width: float) -> void:
 
 func ant_interacting() :
 	currently_interacting = true
+	if current_tween != null:
+		current_tween.kill()
 
 func ant_stop_interacting() :
 	currently_interacting = false

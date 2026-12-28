@@ -57,3 +57,6 @@ func get_camera_relative_move_dir(input_vec: Vector2) -> Vector3:
 	
 	print (move_dir)
 	return move_dir
+
+func set_camera_as_active():
+	$Camera3D.make_current()
