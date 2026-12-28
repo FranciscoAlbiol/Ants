@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://p2udl5xsq0vo" path="res://Assets/Scripts/Ants/ant_movement.gd" id="1_06836"]
 [ext_resource type="Material" uid="uid://bu6l41t08tkmw" path="res://Assets/Shaders/Outline_Shader.tres" id="2_eniwk"]
 [ext_resource type="Script" uid="uid://cip5sohdosvp3" path="res://Assets/Prefabs/ant_interactable.gd" id="3_5jyso"]
+[ext_resource type="Script" uid="uid://two6i0y5ai8i" path="res://Assets/Prefabs/ant_interact_ui.gd" id="4_7oeyd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqc2p"]
 next_pass = ExtResource("2_eniwk")
@@ -40,3 +41,105 @@ mesh = SubResource("BoxMesh_5jyso")
 [node name="Interaction Camera" type="Camera3D" parent="." unique_id=276784977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5243554, 2.9802964)
 visible = false
+
+[node name="AntUI" type="CanvasLayer" parent="." unique_id=1508592981 node_paths=PackedStringArray("ant_interact")]
+visible = false
+script = ExtResource("4_7oeyd")
+ant_interact = NodePath("../Interactable")
+
+[node name="GeneralStats" type="Control" parent="AntUI" unique_id=2062259798]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HappinessBar" type="Control" parent="AntUI/GeneralStats" unique_id=815364418]
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 95.0
+offset_right = 272.0
+offset_bottom = 177.0
+
+[node name="HappyText" type="Label" parent="AntUI/GeneralStats/HappinessBar" unique_id=1421645209]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Happiness"
+
+[node name="LevelText" type="Label" parent="AntUI/GeneralStats/HappinessBar" unique_id=22526950]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 3.0
+offset_right = 248.0
+offset_bottom = 26.0
+text = "Lv. 0"
+horizontal_alignment = 2
+
+[node name="HappyBar" type="ProgressBar" parent="AntUI/GeneralStats/HappinessBar" unique_id=327556380]
+layout_mode = 1
+offset_left = 1.0
+offset_top = 31.0
+offset_right = 251.0
+offset_bottom = 58.0
+
+[node name="PersonalityLabel" type="Label" parent="AntUI/GeneralStats" unique_id=2049109259]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 39.0
+offset_right = 105.0
+offset_bottom = 62.0
+text = "Personality"
+
+[node name="HungerMeter" type="Control" parent="AntUI/GeneralStats" unique_id=1099531736]
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 42.0
+
+[node name="HungerText" type="Label" parent="AntUI/GeneralStats/HungerMeter" unique_id=651336007]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 54.0
+offset_right = 366.0
+offset_bottom = 77.0
+text = "Hunger"
+horizontal_alignment = 1
+
+[node name="HungerBar" type="ProgressBar" parent="AntUI/GeneralStats/HungerMeter" unique_id=646871060]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 87.0
+offset_right = 371.0
+offset_bottom = 152.0
+max_value = 40.0
+step = 1.0
+fill_mode = 3
+
+[node name="ActionUI" type="Control" parent="AntUI" unique_id=1821866533]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonFeed" type="Button" parent="AntUI/ActionUI" unique_id=1169506324]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -95.0
+offset_right = -74.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "FEED"
+
+[connection signal="pressed" from="AntUI/ActionUI/ButtonFeed" to="AntUI" method="feed_ant"]
